@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GamerMessage — Voice & chat for players</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app" class="app hidden">
+    <aside class="server-rail" id="server-rail"></aside>
+    <section class="channel-panel">
+      <header class="panel-header">
+        <h1 id="server-title">Select a server</h1>
+        <button type="button" class="btn ghost" id="btn-join-server" title="Join with invite slug">+ Join</button>
+      </header>
+      <div class="channel-groups">
+        <div class="group">
+          <span class="group-label">Text</span>
+          <ul id="text-channels" class="channel-list"></ul>
+        </div>
+        <div class="group">
+          <span class="group-label">Voice</span>
+          <ul id="voice-channels" class="channel-list"></ul>
+        </div>
+      </div>
+      <div class="member-stack">
+        <span class="group-label">Squad</span>
+        <ul id="member-list" class="member-list"></ul>
+      </div>
+    </section>
+    <main class="main">
+      <header class="main-header">
+        <span class="hash">#</span>
+        <h2 id="channel-title">welcome</h2>
+        <div class="spacer"></div>
+        <div id="voice-status" class="voice-status" aria-live="polite"></div>
+        <div class="user-chip" id="user-chip"></div>
+        <button type="button" class="btn ghost small" id="btn-logout">Log out</button>
+      </header>
+      <div id="messages" class="messages" role="log" aria-relevant="additions"></div>
+      <form id="composer" class="composer" autocomplete="off">
+        <input type="text" id="message-input" maxlength="4000" placeholder="Message your party…" disabled />
+        <button type="submit" class="btn primary" disabled>Send</button>
+      </form>
+    </main>
+  </div>
+
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-icon">🎮</span>
+        <div>
+          <h1>GamerMessage</h1>
+          <p>Party up. Drop in. Talk tactics.</p>
+        </div>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="login">Log in</button>
+        <button type="button" class="tab" data-tab="register">Register</button>
+      </div>
+      <form id="form-login" class="auth-form">
+        <label>Username <input name="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9_]+" /></label>
+        <label>Password <input name="password" type="password" required minlength="6" /></label>
+        <p class="error" id="login-error" hidden></p>
+        <button type="submit" class="btn primary wide">Enter server list</button>
+      </form>
+      <form id="form-register" class="auth-form hidden">
+        <label>Username <input name="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9_]+" /></label>
+        <label>Display name <input name="display_name" maxlength="64" /></label>
+        <label>Password <input name="password" type="password" required minlength="6" /></label>
+        <p class="error" id="register-error" hidden></p>
+        <button type="submit" class="btn primary wide">Create account</button>
+      </form>
+    </div>
+  </div>
+
+  <dialog id="dlg-join" class="modal">
+    <form method="dialog" id="form-join">
+      <h3>Join a server</h3>
+      <p class="hint">Ask your friend for their server slug (e.g. <code>demo-guild</code>).</p>
+      <label>Slug <input name="slug" required pattern="[a-z0-9\-]+" placeholder="demo-guild" /></label>
+      <menu class="modal-actions">
+        <button type="button" class="btn ghost" id="dlg-join-cancel">Cancel</button>
+        <button type="submit" class="btn primary">Join</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-create" class="modal">
+    <form method="dialog" id="form-create">
+      <h3>Create server</h3>
+      <label>Name <input name="name" required maxlength="64" placeholder="Night Ops" /></label>
+      <label>Icon (emoji) <input name="icon_emoji" maxlength="8" placeholder="🎮" /></label>
+      <menu class="modal-actions">
+        <button type="button" class="btn ghost" id="dlg-create-cancel">Cancel</button>
+        <button type="submit" class="btn primary">Create</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <button type="button" class="fab" id="fab-create-server" title="Create server">+</button>
+
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+GamerMessage — local setup (Windows-friendly)
+
+1) MySQL
+   - Create database: CREATE DATABASE gamer_message CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   - Import schema:
+       mysql -u root -p gamer_message < database/schema.sql
+   - Optional demo data:
+       mysql -u root -p gamer_message < database/seed.sql
+     Seeded login: username gamer1, password password
+
+2) PHP config
+   - Copy includes/config.sample.php to includes/config.php
+   - Edit includes/config.php: set db user, password, host, and database name
+
+3) Run the built-in web server (from project root)
+       php -S 127.0.0.1:8080 -t public
+   - Open http://127.0.0.1:8080/
+
+4) Production
+   - Point Apache/Nginx document root to the "public" folder
+   - Keep includes/ outside the web root if possible
+   - Use HTTPS for microphone / WebRTC in real deployments
+
+5) Optional C++ tool (requires MySQL C client library / libmysqlclient)
+   - Set env vars GM_DB_HOST, GM_DB_USER, GM_DB_PASS, GM_DB_NAME, GM_DB_PORT as needed
+   - Compile cpp/db_stats.cpp and run the binary to verify DB connectivity and counts
